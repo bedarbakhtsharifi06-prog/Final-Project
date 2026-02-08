@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Blog - Computer Science Student</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <style>
+        /* CSS Variables for Light/Dark Mode */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --border-color: #eeeeee;
+            --card-bg: #ffffff;
+            --navbar-bg: #ffffff;
+            --bio-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body.dark-mode {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --border-color: #444444;
+            --card-bg: #2a2a2a;
+            --navbar-bg: #1f1f1f;
+            --bio-gradient: linear-gradient(135deg, #333333 0%, #444444 100%);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-left: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            object-fit: cover;
+            animation: slideInDown 0.6s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 30px 0 15px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+        }
+
+        /* Bio Section */
+        .bio-section {
+            background: var(--bg-primary);
+            padding: 50px 0;
+            margin-bottom: 60px;
+            transition: background-color 0.3s ease;
+        }
+
+        .bio-card {
+            background: var(--bio-gradient);
+            border-radius: 1.5rem;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .bio-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .bio-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        /* Skills/Interests */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .interest-tag {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .interest-tag:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .interest-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .interest-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Posts Section */
+        .posts-section {
+            padding: 60px 0;
+            background-color: var(--bg-secondary);
+            transition: background-color 0.3s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+        }
+
+        .post-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .post-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .post-card:hover .post-image {
+            transform: scale(1.08);
+        }
+
+        .post-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-category {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            transition: color 0.3s ease;
+        }
+
+        .post-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            transition: color 0.3s ease;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 15px 35px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-login {
+            background: white;
+            color: #667eea;
+        }
+
+        .cta-btn-login:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+        }
+
+        .cta-btn-register {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn-register:hover {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        body.dark-mode .footer {
+            background: #0a0a0a;
+        }
+
+        .footer-text {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: var(--navbar-bg) !important;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar-brand {
+            color: var(--text-primary) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #667eea !important;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .post-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .post-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .post-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .post-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .post-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .post-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .post-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .post-card:nth-child(7) {
+            animation-delay: 0.7s;
+        }
+
+        .post-card:nth-child(8) {
+            animation-delay: 0.8s;
+        }
+
+        .post-card:nth-child(9) {
+            animation-delay: 0.9s;
+        }
+
+        .post-card:nth-child(10) {
+            animation-delay: 1s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .bio-card {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-white">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">My Blog</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navmenu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Sign Up</a></li>
+                    <li class="nav-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="../images/min.jpg" alt="Profile Photo" class="profile-photo">
+                </div>
+                <div class="col-md-8">
+                    <h1 class="hero-title">Welcome to My Blog!</h1>
+                    <p class="hero-subtitle">Computer Science Student at AITU</p>
+                    <p style="font-size: 1.05rem; opacity: 0.9; max-width: 600px;">
+                        Passionate about technology, web development, and artificial intelligence.
+                        I share my thoughts, experiences, and learning journey through this blog.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bio Section -->
+    <section class="bio-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="bio-card">
+                        <h2 class="bio-title">👤 About Me</h2>
+                        <p class="bio-text">
+                            I'm a dedicated Computer Science student at AITU (Astana IT University),
+                            currently in my second year of studies. My passion lies in exploring cutting-edge
+                            technologies,
+                            developing innovative solutions, and sharing knowledge with the community.
+                        </p>
+                        <p class="bio-text">
+                            Through this blog, I document my learning journey, share coding tutorials, discuss
+                            technology trends,
+                            and explore the intersection of computer science with real-world applications. I believe in
+                            continuous
+                            learning and contributing to the tech community.
+                        </p>
+                    </div>
+
+                    <div class="bio-card">
+                        <h2 class="bio-title"> My Interests & Skills</h2>
+                        <div class="interests-grid">
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">Web Development</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">AI & ML</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">Mobile Apps</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">Cybersecurity</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">Databases</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">DevOps</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">UI/UX Design</div>
+                            </div>
+                            <div class="interest-tag">
+                                <div class="interest-icon"></div>
+                                <div class="interest-name">Data Analysis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Posts Section -->
+    <section class="posts-section" id="posts">
+        <div class="container">
+            <h2 class="section-title">✨ My Recent Posts</h2>
+
+            <div class="row g-4" id="postsContainer">
+                <!-- Posts will be dynamically loaded here -->
+            </div>
+
+            <!-- Personal Experiences Section -->
+            <div
+                style="margin-top: 60px; padding: 40px; background: white; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <h2 style="font-size: 2rem; color: #667eea; margin-bottom: 15px;">📖 I've Shared My Personal Experiences
+                </h2>
+                <p
+                    style="font-size: 1.1rem; color: #666; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Throughout my blog, I share my personal learning journey, real-world insights from project
+                    development,
+                    and practical experiences as a Computer Science student. These posts reflect my genuine experiences
+                    and discoveries!
+                </p>
+            </div>
+
+            <!-- Login CTA -->
+            <div class="cta-section">
+                <h2 class="cta-title">Interested in My Experiences?</h2>
+                <p class="cta-text">Please login or create an account to access all my personal blog posts and insights!
+                </p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn cta-btn cta-btn-login">Sign In</a>
+                    <a href="register.html" class="btn cta-btn cta-btn-register">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2026 My Personal Blog. All rights reserved. | Computer Science Student @ AITU
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample posts data - My Personal Experiences
+        const samplePosts = [
+            {
+                id: 1,
+                title: "My Journey Building My First Full-Stack Project",
+                description: "Sharing my experience developing this blog platform - challenges, solutions, and lessons learned as a student developer.",
+                category: "Personal Experience",
+                date: "2026-02-01",
+                image: "https://picsum.photos/400/220?random=1"
+            },
+            {
+                id: 2,
+                title: "How I Started Learning AI & Machine Learning",
+                description: "My personal learning path with ML, resources that helped me, and projects I built to understand the concepts.",
+                category: "Learning Journey",
+                date: "2026-01-28",
+                image: "https://picsum.photos/400/220?random=2"
+            },
+            {
+                id: 3,
+                title: "First Database Design Mistake and How I Fixed It",
+                description: "A real-world experience from my projects - common errors I made designing databases and what I learned.",
+                category: "Experience",
+                date: "2026-01-25",
+                image: "https://picsum.photos/400/220?random=3"
+            },
+            {
+                id: 4,
+                title: "My Coding Mistakes and Solutions",
+                description: "Chronicles of JavaScript bugs I've encountered, how I debugged them, and preventive strategies I now use.",
+                category: "Lessons Learned",
+                date: "2026-01-22",
+                image: "https://picsum.photos/400/220?random=4"
+            },
+            {
+                id: 5,
+                title: "Securing My Projects - A Security Journey",
+                description: "My personal experience implementing security measures in projects and understanding cybersecurity threats.",
+                category: "Security",
+                date: "2026-01-20",
+                image: "https://picsum.photos/400/220?random=5"
+            },
+            {
+                id: 6,
+                title: "Building React Projects - What I Learned",
+                description: "My hands-on experience with React development - components, state management, and real project implementations.",
+                category: "Development",
+                date: "2026-01-18",
+                image: "https://picsum.photos/400/220?random=6"
+            },
+            {
+                id: 7,
+                title: "Deploying My First App to Production",
+                description: "My personal story of deploying applications, dealing with deployment issues, and learning from the experience.",
+                category: "Experience",
+                date: "2026-01-15",
+                image: "https://picsum.photos/400/220?random=7"
+            },
+            {
+                id: 8,
+                title: "APIs I've Built and What I Learned",
+                description: "Behind the scenes of developing REST APIs for my projects, design decisions, and best practices I discovered.",
+                category: "Development",
+                date: "2026-01-12",
+                image: "https://picsum.photos/400/220?random=8"
+            },
+            {
+                id: 9,
+                title: "Git Version Control - My Development Workflow",
+                description: "How I organize my projects using Git, branching strategies I use, and collaboration tips from real projects.",
+                category: "Workflow",
+                date: "2026-01-10",
+                image: "https://picsum.photos/400/220?random=9"
+            },
+            {
+                id: 10,
+                title: "My Mobile Development Adventure",
+                description: "Personal insights from developing mobile applications, challenges faced, and technologies I'm exploring.",
+                category: "Mobile",
+                date: "2026-01-08",
+                image: "https://picsum.photos/400/220?random=10"
+            }
+        ];
+
+        // Display sample posts
+        function displayPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = samplePosts.map(post => `
+                <div class="col-lg-6 col-xl-4">
+                    <a href="/posts/${post.id}" style="text-decoration: none; color: inherit;">
+                        <div class="post-card">
+                            <img src="${post.image}" alt="${post.title}" class="post-image">
+                            <div class="post-body">
+                                <span class="post-category">${post.category}</span>
+                                <h3 class="post-title">${post.title}</h3>
+                                <p class="post-description">${post.description}</p>
+                                <div class="post-meta">
+                                    <span>📅 ${new Date(post.date).toLocaleDateString()}</span>
+                                    <span>⏱️ 5 min read</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Load posts on page load
+        window.addEventListener('load', displayPosts);
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const body = document.body;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            updateThemeIcon(true);
+        }
+
+        // Theme toggle button click
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDarkMode = body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            updateThemeIcon(isDarkMode);
+        });
+
+        function updateThemeIcon(isDarkMode) {
+            if (isDarkMode) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        }
+    </script>
+</body>
+
+</html>
